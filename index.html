@@ -5936,8 +5936,21 @@ $("pauseBtn")
 document.addEventListener("keydown", function(event) {
 
   // Only Enter key
-  if (event.key !== "Enter") return;
+if (event.code === "Space") {
+  event.preventDefault();
 
+  if (event.repeat) return;
+
+  if (running) {
+    pauseTimer();
+  } else {
+    startTimer();
+  }
+
+  return;
+}
+
+if (event.key !== "Enter") return;
   // Hold karne par baar-baar trigger na ho
   if (event.repeat) return;
 
