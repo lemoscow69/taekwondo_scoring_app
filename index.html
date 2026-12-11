@@ -3050,7 +3050,9 @@ function endRound(){
     fighters.blue.score;
 
 
-  if(redScore===blueScore){
+ if(redScore===blueScore){
+
+    sound("round");
 
     showWinner(
       "ROUND DRAW",
@@ -3060,7 +3062,7 @@ function endRound(){
       "next"
     );
 
-  }else{
+}else{
 
     awardRound(
       redScore>blueScore
@@ -3069,7 +3071,6 @@ function endRound(){
       "Round ended."
     );
 
-  }
 }
 
 /* =========================================================
