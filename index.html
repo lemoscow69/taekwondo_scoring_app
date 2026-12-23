@@ -3154,16 +3154,13 @@ function endRound(){
     fighters.blue.score;
 
 
- if(redScore===blueScore){
+if(redScore===blueScore){
 
-    sound("round");
-
-    showWinner(
-      "ROUND DRAW",
+    awardRound(
+      null,
       "Round "+
       round+
-      " ended in a draw.",
-      "next"
+      " ended in a draw."
     );
 
 }else{
@@ -3172,7 +3169,7 @@ function endRound(){
       redScore>blueScore
         ? "red"
         : "blue",
-            "Round ended."
+      "Round ended."
     );
 
   }
