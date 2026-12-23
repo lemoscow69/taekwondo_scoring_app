@@ -12,6 +12,41 @@ button,input,select{font:inherit}
 button{cursor:pointer;border:0;border-radius:9px;padding:10px 12px;font-weight:bold;color:white;background:#394150}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.45;cursor:not-allowed}
+  
+  /* CHRISTMAS THEME - LAPTOP BOARD ONLY */
+
+body.christmas-theme{
+  background:#10251c;
+  color:#fff8df;
+}
+
+body.christmas-theme #boardApp{
+  background:#10251c;
+}
+
+body.christmas-theme header{
+  background:#123d2b;
+  border-bottom:2px solid #d4af37;
+}
+
+body.christmas-theme button{
+  background:#8f1d2c;
+  color:#fff8df;
+  border:1px solid #d4af37;
+}
+
+body.christmas-theme .modal{
+  background:#153b2d;
+  border:2px solid #d4af37;
+  color:#fff8df;
+}
+
+body.christmas-theme input,
+body.christmas-theme select{
+  background:#10251c;
+  color:#fff8df;
+  border-color:#d4af37;
+}
 
 header{
   display:flex;
@@ -1816,7 +1851,13 @@ body.controller-mode #controllerScreen{
       </select>
 
     </label>
-
+<label>
+  Website Theme
+  <select id="setTheme">
+    <option value="normal">Normal</option>
+    <option value="christmas">Christmas 🎄</option>
+  </select>
+</label>
     <div class="modal-actions">
 
       <button
@@ -1959,7 +2000,20 @@ if(isControllerMode){
 if(isDisplayMode){
   document.body.classList.add("display-mode");
 }
+const THEME_KEY =
+  "taekwondo_board_theme_v1";
 
+if(!isControllerMode && !isDisplayMode){
+
+  const savedTheme =
+    localStorage.getItem(THEME_KEY) || "normal";
+
+  document.body.classList.toggle(
+    "christmas-theme",
+    savedTheme === "christmas"
+  );
+
+}
 
 /* =========================================================
    FIREBASE CONFIG
@@ -3807,6 +3861,9 @@ function openSettings(){
 
   $("setScoreSize").value=
     cfg.scoreSize;
+  
+  $("setTheme").value=
+    localStorage.getItem("taekwondo_board_theme_v1") || "normal";
 
   $("settingsOverlay")
     .classList.remove("hidden");
@@ -3922,6 +3979,19 @@ function saveSettings(){
 
   cfg.scoreSize=
     $("setScoreSize").value;
+  
+    const selectedTheme =
+    $("setTheme").value;
+
+  localStorage.setItem(
+    "taekwondo_board_theme_v1",
+    selectedTheme
+  );
+
+  document.body.classList.toggle(
+    "christmas-theme",
+    selectedTheme === "christmas"
+  );
 
 
   pendingVotes.clear();
